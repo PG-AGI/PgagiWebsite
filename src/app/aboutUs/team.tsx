@@ -162,6 +162,18 @@ const teamMembers: TeamMember[] = [
     role: "AI/ML",
     image: "/assets/team/Mohammed Faadil.jpg",
   },
+  {
+    id: 37,
+    name: "Swathi N",
+    role: "QA",
+    image: "/assets/team/Swathi.png",
+  },
+  {
+    id: 38,
+    name: "Prashant Yadav",
+    role: "SDE",
+    image: "/assets/team/Prashant Yadav.jpg",
+  },
 ];
 
 const Team: React.FC = () => {
