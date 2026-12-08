@@ -14,51 +14,155 @@ interface TeamMember {
 }
 
 const teamMembers: TeamMember[] = [
-  { id: 1, name: "Vivekjyoti Bhowmik", role: "Founder", image: "/assets/team/Vivekjyoti Bhowmik.png" },
-  { id: 2, name: "Shibajyoti Bhowmik", role: "Managing Director", image: "/assets/team/Shibajyoti Bhowmik.png" },
-  { id: 3, name: "Pratik Hegde", role: "Operational Head", image: "/assets/team/PRATIK.png" },
- 
-  { id: 5, name: "Javeriya Shaik", role: "HR Generalist", image: "/assets/team/javeriya-shaik.png" },
- 
-  { id: 7, name: "Abhishek Khatri", role: "AI/ML", image: "/assets/team/abhishek-khatri.png" },
-  { id: 8, name: "Bibin Vinod", role: "Golang Developer", image: "/assets/team/bibin-vinod.jpg" },
+  {
+    id: 1,
+    name: "Vivekjyoti Bhowmik",
+    role: "Founder",
+    image: "/assets/team/Vivekjyoti Bhowmik.png",
+  },
+  {
+    id: 2,
+    name: "Shibajyoti Bhowmik",
+    role: "Managing Director",
+    image: "/assets/team/Shibajyoti Bhowmik.png",
+  },
+  {
+    id: 3,
+    name: "Pratik Hegde",
+    role: "Operational Head",
+    image: "/assets/team/PRATIK.png",
+  },
 
-  { id: 10, name: "Arav Prajapati", role: "SDE", image: "/assets/team/arav-prajapati.png" },
-  { id: 11, name: "Aayush Soni", role: "DevOps Engineer", image: "/assets/team/aayush-soni.png" },
-  
-  
-  { id: 14, name: "Airaad Sheikh", role: "SDE", image: "/assets/team/airaad-sheikh.jpeg" },
-  { id: 15, name: "Hemanth Terli", role: "AI/ML", image: "/assets/team/hemanth-terli.png" },
-  { id: 16, name: "Rohan Mahajan", role: "AI/ML", image: "/assets/team/Rohan_Mahajan_Formal_Pic.png" },
-  { id: 17, name: "Jayesh Pandey", role: "AI/ML", image: "/assets/team/jayesh-pandey.jpg" },
-  { id: 18, name: "Mradul Gandhi", role: "SDE", image: "/assets/team/mradul-gandhi.png" },
-  { id: 19, name: "Shreya S Acharya", role: "QA", image: "/assets/team/shreya-acharya.jpg" },
-  { id: 20, name: "Hemanath Kumar R", role: "AI/ML", image: "/assets/team/hemanath-kumar-r.png" },
-  { id: 21, name: "Saksham Verma", role: "AI/ML", image: "/assets/team/Saksham-verma.png" },
-  
+  {
+    id: 5,
+    name: "Javeriya Shaik",
+    role: "HR Generalist",
+    image: "/assets/team/javeriya-shaik.png",
+  },
+
+  {
+    id: 7,
+    name: "Abhishek Khatri",
+    role: "AI/ML",
+    image: "/assets/team/abhishek-khatri.png",
+  },
+  {
+    id: 8,
+    name: "Bibin Vinod",
+    role: "Golang Developer",
+    image: "/assets/team/bibin-vinod.jpg",
+  },
+
+  {
+    id: 10,
+    name: "Arav Prajapati",
+    role: "SDE",
+    image: "/assets/team/arav-prajapati.png",
+  },
+  {
+    id: 11,
+    name: "Aayush Soni",
+    role: "DevOps Engineer",
+    image: "/assets/team/aayush-soni.png",
+  },
+
+  {
+    id: 14,
+    name: "Sheikh Airaad",
+    role: "SDE",
+    image: "/assets/team/airaad-sheikh.jpeg",
+  },
+  {
+    id: 15,
+    name: "Hemanth Terli",
+    role: "AI/ML",
+    image: "/assets/team/hemanth-terli.png",
+  },
+  {
+    id: 16,
+    name: "Rohan Mahajan",
+    role: "AI/ML",
+    image: "/assets/team/Rohan_Mahajan_Formal_Pic.png",
+  },
+  {
+    id: 18,
+    name: "Mradul Gandhi",
+    role: "SDE",
+    image: "/assets/team/mradul-gandhi.png",
+  },
+  {
+    id: 19,
+    name: "Shreya S Acharya",
+    role: "QA",
+    image: "/assets/team/shreya-acharya.jpg",
+  },
+  {
+    id: 20,
+    name: "Hemanath Kumar R",
+    role: "AI/ML",
+    image: "/assets/team/hemanath-kumar-r.png",
+  },
+  {
+    id: 21,
+    name: "Saksham Verma",
+    role: "AI/ML",
+    image: "/assets/team/Saksham-verma.png",
+  },
+
   { id: 23, name: "Avi Pandey", role: "AI/ML", image: "/assets/team/Avi.jpg" },
 
+  {
+    id: 26,
+    name: "Sahil Nikalje",
+    role: "SDE",
+    image: "/assets/team/Sahil Nikalje PGAGI.png",
+  },
 
-  { id: 24, name: "Ayush Sahu", role: "SDE", image: "/assets/team/ayush-github-photo.jpg" },
- 
-  { id: 26, name: "Sahil Nikalje", role: "SDE", image: "/assets/team/Sahil Nikalje PGAGI.png" },
-  
-  { id: 28, name: "Thanmay M Shetty", role: "AI/ML ", image: "/assets/team/Thanmay.jpg" },
-  { id: 29, name: "Tanish Sarkar", role: "AI/ML ", image: "/assets/team/Tanish.jpg" },
-  { id: 30, name: "Nathan Christopher Menon", role: "AI/ML ", image: "/assets/team/Nathan.jpeg" },
- 
+  {
+    id: 28,
+    name: "Thanmay M Shetty",
+    role: "AI/ML ",
+    image: "/assets/team/Thanmay.jpg",
+  },
+  {
+    id: 29,
+    name: "Tanish Sarkar",
+    role: "AI/ML ",
+    image: "/assets/team/Tanish.jpg",
+  },
+  {
+    id: 30,
+    name: "Nathan Christopher Menon",
+    role: "AI/ML ",
+    image: "/assets/team/Nathan.jpeg",
+  },
 
+  {
+    id: 32,
+    name: "Rahul Srinivas Kodunuri",
+    role: "SDE",
+    image: "/assets/team/Rahulg.png",
+  },
 
-   { id: 32, name: "Rahul Srinivas Kodunuri", role: "SDE", image: "/assets/team/Rahulg.png" },
-   
-     { id: 34, name: "Garv Bahl", role: "AI Architecture ", image: "/assets/team/Garv.png" },
-      { id: 35, name: "Evelyn Raji Mathew", role: "Founder's office", image: "/assets/team/Evelyn.jpg" },
-      { id: 36, name: "Mohammed Faadil", role: "AI/ML", image: "/assets/team/Mohammed Faadil.jpg" },
-
-
-
+  {
+    id: 34,
+    name: "Garv Bahl",
+    role: "AI Architecture ",
+    image: "/assets/team/Garv.png",
+  },
+  {
+    id: 35,
+    name: "Evelyn Raji Mathew",
+    role: "Founder's office",
+    image: "/assets/team/Evelyn.jpg",
+  },
+  {
+    id: 36,
+    name: "Mohammed Faadil",
+    role: "AI/ML",
+    image: "/assets/team/Mohammed Faadil.jpg",
+  },
 ];
-
 
 const Team: React.FC = () => {
   return (
@@ -68,8 +172,9 @@ const Team: React.FC = () => {
           {/* <span className={styles.aboutLabel}>{'// Meet Our Team'}</span> */}
           <h2 className={styles.description}>Who We Are?</h2>
           <p className={styles.summary}>
-            We&apos;re a dynamic team of <b>40+ innovators</b>, united by a shared passion and diverse perspectives.
-            Together, we create, collaborate, and bring bold ideas to life.
+            We&apos;re a dynamic team of <b>40+ innovators</b>, united by a
+            shared passion and diverse perspectives. Together, we create,
+            collaborate, and bring bold ideas to life.
           </p>
 
           <div className={styles.metaRow}>
@@ -127,7 +232,12 @@ const Team: React.FC = () => {
 
       <div className={styles.grid}>
         {teamMembers.map((member) => (
-          <motion.div key={member.id} className={styles.card} whileHover={{ scale: 1.03 }} transition={{ duration: 0.3 }}>
+          <motion.div
+            key={member.id}
+            className={styles.card}
+            whileHover={{ scale: 1.03 }}
+            transition={{ duration: 0.3 }}
+          >
             <div className={styles.photoCell}>
               <Image
                 src={member.image}
@@ -145,7 +255,12 @@ const Team: React.FC = () => {
             </div>
           </motion.div>
         ))}
-        {teamMembers.length % 2 !== 0 && <div className={`${styles.card} ${styles.fillerCard}`} aria-hidden="true" />}
+        {teamMembers.length % 2 !== 0 && (
+          <div
+            className={`${styles.card} ${styles.fillerCard}`}
+            aria-hidden="true"
+          />
+        )}
       </div>
     </section>
   );
