@@ -3,11 +3,12 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { useForm, useFieldArray, Controller } from 'react-hook-form';
+import { useForm, Controller } from 'react-hook-form';
 import { v4 as uuidv4 } from 'uuid';
 import dynamic from 'next/dynamic';
 import styles from '@/styles/app/admin/management/Admin.module.scss';
 import Modal from './Modal';
+import BulkListField from './BulkListField';
 import {
   closeJobPosting,
   createJobPosting,
@@ -33,6 +34,8 @@ interface Job {
   applicationUrl: string;
   status: 'active' | 'inactive';
 }
+
+export type JobFormValues = FormValues;
 
 type FormValues = {
   title: string;
@@ -60,13 +63,7 @@ const JobPostingsManagement = () => {
 
   const formRef = useRef<HTMLDivElement>(null);
 
-  const {
-    register,
-    control,
-    handleSubmit,
-    reset,
-    formState: { errors },
-  } = useForm<FormValues>({
+  const form = useForm<FormValues>({
     defaultValues: {
       title: '',
       department: '',
@@ -82,22 +79,12 @@ const JobPostingsManagement = () => {
   });
 
   const {
-    fields: responsibilityFields,
-    append: appendResponsibility,
-    remove: removeResponsibility,
-  } = useFieldArray({
+    register,
     control,
-    name: 'responsibilities',
-  });
-
-  const {
-    fields: requirementFields,
-    append: appendRequirement,
-    remove: removeRequirement,
-  } = useFieldArray({
-    control,
-    name: 'requirements',
-  });
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = form;
 
   const fetchActiveJobs = async () => {
     setLoadingActive(true);
@@ -365,46 +352,20 @@ const JobPostingsManagement = () => {
           </div>
 
           {/* Responsibilities */}
-          <div className={styles.formGroup}>
-            <label>Responsibilities:</label>
-            {responsibilityFields.map((field, index) => (
-              <div key={field.id} className={styles.dynamicField}>
-                <input
-                  type="text"
-                  {...register(`responsibilities.${index}.value` as const, { required: 'Responsibility is required' })}
-                  placeholder={`Responsibility ${index + 1}`}
-                  required
-                />
-                <button type="button" onClick={() => removeResponsibility(index)} className={styles.removeButton}>
-                  Remove
-                </button>
-              </div>
-            ))}
-            <button type="button" onClick={() => appendResponsibility({ id: uuidv4(), value: '' })} className={styles.addButton}>
-              Add Responsibility
-            </button>
-          </div>
+          <BulkListField
+            form={form}
+            name="responsibilities"
+            label="Responsibilities"
+            itemLabel="Responsibility"
+          />
 
           {/* Requirements */}
-          <div className={styles.formGroup}>
-            <label>Requirements:</label>
-            {requirementFields.map((field, index) => (
-              <div key={field.id} className={styles.dynamicField}>
-                <input
-                  type="text"
-                  {...register(`requirements.${index}.value` as const, { required: 'Requirement is required' })}
-                  placeholder={`Requirement ${index + 1}`}
-                  required
-                />
-                <button type="button" onClick={() => removeRequirement(index)} className={styles.removeButton}>
-                  Remove
-                </button>
-              </div>
-            ))}
-            <button type="button" onClick={() => appendRequirement({ id: uuidv4(), value: '' })} className={styles.addButton}>
-              Add Requirement
-            </button>
-          </div>
+          <BulkListField
+            form={form}
+            name="requirements"
+            label="Requirements"
+            itemLabel="Requirement"
+          />
 
           {/* Application URL */}
           <div className={styles.formGroup}>
