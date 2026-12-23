@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Poppins, Plus_Jakarta_Sans, Inter } from 'next/font/google';
+// Self-hosted fonts (public/fonts). Defines --font-poppins, --font-plus-jakarta and
+// --font-inter. Replaces next/font/google so the build never downloads from Google.
+import "@/styles/fonts.css";
 import "@/styles/app/globals.scss";
 import { AuthProvider } from "@/contexts/AuthContext";
 import Providers from "@/contexts/providers";
@@ -9,29 +11,11 @@ import NavWrapper from "@/components/organisms/base/NavWrapper";
 import Footer from "@/components/organisms/Footer";
 import PageTransition from "@/components/organisms/PageTransition";
 
-// Fonts
-const poppins = Poppins({
-  subsets: ['latin'],
-  variable: '--font-poppins',
-  weight: ['400', '600'],
-  display: 'swap',
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  variable: '--font-plus-jakarta',
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-  preload: false,
-});
-
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-  preload: false,
-});
+// Preloaded like next/font did: only Poppins, Latin subset.
+const PRELOAD_FONTS = [
+  '/fonts/poppins/poppins-v24-latin-400.woff2',
+  '/fonts/poppins/poppins-v24-latin-600.woff2',
+];
 
 export const metadata: Metadata = {
   title: "PGAGI",
@@ -51,11 +35,20 @@ export default function RootLayout({
         <SmoothScrollProvider>
           <html
             lang="en"
-            className={`${poppins.variable} ${plusJakartaSans.variable} ${inter.variable}`}
             suppressHydrationWarning
             translate="no"
           >
             <head>
+              {PRELOAD_FONTS.map((href) => (
+                <link
+                  key={href}
+                  rel="preload"
+                  href={href}
+                  as="font"
+                  type="font/woff2"
+                  crossOrigin="anonymous"
+                />
+              ))}
               <link rel="icon" href="/landing/PGAGI-logo.png" type="image/png" />
               <link rel="apple-touch-icon" href="/landing/PGAGI-logo.png" />
               {/* DNS prefetch for analytics — preconnect is skipped by lazyOnload scripts during Lighthouse */}
