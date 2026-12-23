@@ -19,6 +19,8 @@ const ROUTES = {
   WHATWETHINK_SLUG: (slug: string): string => `/whatwethink/${slug}`,
   JOBS: '/jobs',
   JOBS_SLUG: (jobId: string): string => `/jobs/${jobId}`,
+  // External portal where candidates apply for every job posting
+  JOB_APPLICATION_PORTAL: 'https://binary.so/pgagi',
   EVENTFORM_ID: (id: string): string => `/eventform/${id}`,
 } as const;
 

@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import styles from "@/styles/app/Career/components/Positions.module.scss";
 import Job from "@/utils/job";
 import ShimmerCard from "./ShimmerCard";
@@ -9,7 +8,6 @@ import { fetchActiveJobPostings } from "@/services/careersService";
 import ROUTES from "@/constants/routes";
 
 export const Positions = () => {
-  const router = useRouter();
   const [jobs, setJobs] = useState<Job[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -39,10 +37,6 @@ export const Positions = () => {
   const truncateText = (text: string, maxLength: number): string => {
     if (text.length <= maxLength) return text;
     return text.slice(0, maxLength) + "...";
-  };
-
-  const handleApply = (jobId: string) => {
-    router.push(ROUTES.JOBS_SLUG(jobId));
   };
 
   if (isLoading) {
@@ -95,11 +89,9 @@ export const Positions = () => {
                     <h3 className={styles["card-title"]}>{job.title}</h3>
                     <p className={styles["card-description"]}>
                       {truncatedDescription}
-                      {plainDescription.length > 110 && (
-                        <a href={ROUTES.JOBS_SLUG(job.id)} className={styles["read-more"]}>
-                          Read More
-                        </a>
-                      )}
+                      <a href={ROUTES.JOBS_SLUG(job.id)} className={styles["read-more"]}>
+                        Read More
+                      </a>
                     </p>
                     <div className={styles["card-tags"]}>
                       <span className={`${styles.tag} ${styles["tag-department"]}`}>
@@ -118,15 +110,15 @@ export const Positions = () => {
                       )}
                     </div>
                   </div>
-                  <button
-                    onClick={() => handleApply(job.id)}
+                  <a
+                    href={ROUTES.JOB_APPLICATION_PORTAL}
                     className={`${styles["apply-button"]} df-goal-job-apply-start`}
                     data-fast-goal="job_apply_start"
                     data-df-event="job_apply_start_click"
                     data-df-goal="job_apply_start_click"
                   >
                     Apply Now
-                  </button>
+                  </a>
                 </div>
               </div>
             );

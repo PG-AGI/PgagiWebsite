@@ -167,6 +167,8 @@
   
   /* Apply button */
   .apply-button {
+    display: inline-block;
+    text-decoration: none;
     background: linear-gradient(135deg, #9F0000 0%, #7b0000 100%);
     color: #ffffff;
     padding: 0.75rem 2rem;

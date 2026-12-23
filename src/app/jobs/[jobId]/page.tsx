@@ -1,21 +1,18 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import Job from "@/utils/job";
-import { JobApplicationForm, type JobApplicationData } from "../components/JobApplicationForm";
 import styles from "@/styles/app/jobs/[jobId]/JobDetailsPage.module.scss";
 import SkeletonLoader from "../components/SkeletonLoader";
 import { fetchJobPostingById } from "@/services/careersService";
 import ROUTES from "@/constants/routes";
 
 const JobDetailsPage = ({ params }: { params: { jobId: string } }) => {
-  const [showForm, setShowForm] = useState(false);
   const [job, setJob] = useState<Job | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const formRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
   const { jobId } = params;
 
@@ -39,17 +36,6 @@ const JobDetailsPage = ({ params }: { params: { jobId: string } }) => {
       fetchJobDetails();
     }
   }, [jobId]);
-
-  const handleApplicationSubmit = (formData: JobApplicationData) => {
-    console.log("Application submitted:", formData);
-    alert("Application submitted successfully!");
-    setShowForm(false);
-  };
-
-  const handleApplyNow = () => {
-    setShowForm(true);
-    formRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
 
   if (isLoading) {
     return <SkeletonLoader />;
@@ -128,27 +114,15 @@ const JobDetailsPage = ({ params }: { params: { jobId: string } }) => {
 
             <div className={styles["assignment-section"]}>
               <div className={styles["buttons-container"]}>
-                <button
-                  onClick={handleApplyNow}
+                <a
+                  href={ROUTES.JOB_APPLICATION_PORTAL}
                   className={styles["apply-button"]}
                 >
                   Apply Now
-                </button>
+                </a>
               </div>
             </div>
           </div>
-        </div>
-
-        <div ref={formRef}>
-          {showForm && (
-            <JobApplicationForm
-              jobTitle={job.title}
-              jobId={job.id}
-              onSubmit={handleApplicationSubmit}
-              applicationUrl={job.applicationUrl}
-              jobCategory={job.category}
-            />
-          )}
         </div>
       </div>
     </div>
