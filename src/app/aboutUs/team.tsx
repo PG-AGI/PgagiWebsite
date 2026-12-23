@@ -85,12 +85,6 @@ const teamMembers: TeamMember[] = [
     image: "/assets/team/Rohan_Mahajan_Formal_Pic.png",
   },
   {
-    id: 18,
-    name: "Mradul Gandhi",
-    role: "SDE",
-    image: "/assets/team/mradul-gandhi.png",
-  },
-  {
     id: 19,
     name: "Shreya S Acharya",
     role: "QA",
@@ -110,13 +104,6 @@ const teamMembers: TeamMember[] = [
   },
 
   { id: 23, name: "Avi Pandey", role: "AI/ML", image: "/assets/team/Avi.jpg" },
-
-  {
-    id: 26,
-    name: "Sahil Nikalje",
-    role: "SDE",
-    image: "/assets/team/Sahil Nikalje PGAGI.png",
-  },
 
   {
     id: 28,
@@ -145,12 +132,6 @@ const teamMembers: TeamMember[] = [
   },
 
   {
-    id: 34,
-    name: "Garv Bahl",
-    role: "AI Architecture ",
-    image: "/assets/team/Garv.png",
-  },
-  {
     id: 35,
     name: "Evelyn Raji Mathew",
     role: "Founder's office",
@@ -161,12 +142,6 @@ const teamMembers: TeamMember[] = [
     name: "Mohammed Faadil",
     role: "AI/ML",
     image: "/assets/team/Mohammed Faadil.jpg",
-  },
-  {
-    id: 37,
-    name: "Swathi N",
-    role: "QA",
-    image: "/assets/team/Swathi.png",
   },
   {
     id: 38,
